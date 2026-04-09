@@ -64,7 +64,7 @@ export default function Home() {
   return (
     <PageTransition>
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-[62vh] min-h-[520px] flex items-start overflow-hidden bg-[#060e1f]">
+      <section ref={heroRef} className="relative h-screen min-h-[700px] flex items-center overflow-hidden bg-[#060e1f]">
 
         {/* Video — plays once, freezes on last frame, shown from top */}
         <div className="absolute inset-0 z-0">
@@ -74,18 +74,18 @@ export default function Home() {
             muted
             playsInline
             onEnded={() => { if (videoRef.current) videoRef.current.pause(); }}
-            className="w-full h-full object-cover object-top"
+            className="w-full h-full object-cover object-center"
           >
             <source src={`${import.meta.env.BASE_URL}hero-video.mp4`} type="video/mp4" />
           </video>
         </div>
 
-        {/* Tint: only at top where text sits, fades out so video shows at full opacity below */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
+        {/* Tint: darkens top for text legibility, fades out toward bottom so video shines through */}
+        <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/60 via-black/20 to-black/5" />
 
         {/* Content — flush to top, just below navbar */}
         <motion.div
-          className="relative z-20 w-full pt-24 pb-8 px-5 sm:px-8 lg:px-12"
+          className="relative z-20 w-full pt-16 pb-16 px-5 sm:px-8 lg:px-12"
           style={{ opacity: contentOpacity, y: contentY }}
         >
           <motion.div
