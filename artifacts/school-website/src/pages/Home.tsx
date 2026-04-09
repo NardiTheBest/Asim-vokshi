@@ -1,12 +1,11 @@
-import { useRef } from "react";
+import { useRef, useEffect, useState } from "react";
 import { Link } from "wouter";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Globe, Laptop, Award, Trophy, ChevronRight, Users, BookOpen, Star } from "lucide-react";
+import { motion, useInView, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { ArrowRight, Globe, Laptop, Award, Trophy, ChevronRight, Users, BookOpen } from "lucide-react";
 import { PageTransition } from "@/components/ui/PageTransition";
 import { AnimateOnView } from "@/components/ui/AnimateOnView";
 import { useGetNews } from "@workspace/api-client-react";
 import { NewsCard } from "@/components/shared/NewsCard";
-import { useEffect, useState } from "react";
 
 function useCounter(target: number, duration = 2000) {
   const [count, setCount] = useState(0);
@@ -53,122 +52,215 @@ const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.21, 0.47, 0.32, 0.98] } },
 };
 
+type HeroPhase = "playing" | "frozen" | "revealed";
+
+const GLOWS = [
+  { top: "8%",  left: "5%",  w: 480, h: 340, rgb: "59,130,246",  baseOpacity: 0.28, dur: 4.5, delay: 0.0 },
+  { top: "50%", left: "58%", w: 560, h: 420, rgb: "99,102,241",  baseOpacity: 0.22, dur: 5.8, delay: 0.5 },
+  { top: "70%", left: "20%", w: 400, h: 300, rgb: "14,165,233",  baseOpacity: 0.20, dur: 4.0, delay: 0.9 },
+  { top: "15%", left: "72%", w: 340, h: 260, rgb: "168,85,247",  baseOpacity: 0.16, dur: 6.3, delay: 0.3 },
+  { top: "38%", left: "38%", w: 300, h: 240, rgb: "37,99,235",   baseOpacity: 0.18, dur: 5.1, delay: 1.1 },
+  { top: "82%", left: "68%", w: 260, h: 200, rgb: "139,92,246",  baseOpacity: 0.14, dur: 3.7, delay: 0.7 },
+];
+
 export default function Home() {
   const { data: newsData, isLoading: isNewsLoading } = useGetNews({ limit: 3 });
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [phase, setPhase] = useState<HeroPhase>("playing");
+
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const contentY = useTransform(scrollYProgress, [0, 0.6], ["0%", "-8%"]);
+  const contentY = useTransform(scrollYProgress, [0, 0.6], ["0%", "-6%"]);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (v) v.playbackRate = 4;
+  }, []);
+
+  const handleVideoEnd = () => {
+    if (videoRef.current) videoRef.current.pause();
+    setPhase("frozen");
+    setTimeout(() => setPhase("revealed"), 900);
+  };
 
   return (
     <PageTransition>
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen min-h-[700px] overflow-hidden bg-[#060e1f]">
+      <section ref={heroRef} className="relative h-screen min-h-[700px] overflow-hidden bg-[#04080f]">
 
-        {/* Video — full bleed, center-anchored */}
+        {/* Video — blazing fast, freezes on last frame */}
         <div className="absolute inset-0 z-0">
           <video
             ref={videoRef}
             autoPlay
             muted
             playsInline
-            onEnded={() => { if (videoRef.current) videoRef.current.pause(); }}
+            onEnded={handleVideoEnd}
             className="w-full h-full object-cover object-center"
           >
             <source src={`${import.meta.env.BASE_URL}hero-video.mp4`} type="video/mp4" />
           </video>
         </div>
 
-        {/* LEFT panel overlay — fades right so center video is fully clear */}
-        <div
-          className="absolute inset-y-0 left-0 z-10 w-[55%] sm:w-[48%] lg:w-[44%]"
-          style={{ background: "linear-gradient(to right, rgba(6,14,31,0.97) 0%, rgba(6,14,31,0.85) 45%, rgba(6,14,31,0.4) 75%, transparent 100%)" }}
-        />
-        {/* TOP edge — very subtle */}
-        <div className="absolute inset-x-0 top-0 h-28 z-10 bg-gradient-to-b from-[#060e1f]/60 to-transparent" />
-        {/* BOTTOM edge — for stats legibility */}
-        <div className="absolute inset-x-0 bottom-0 h-36 z-10 bg-gradient-to-t from-[#060e1f]/75 to-transparent" />
-
-        {/* ── CONTENT ── absolutely fills section, flex col between top and bottom */}
+        {/* ── DARK TINTED ATMOSPHERE — fades in after video ends ── */}
         <motion.div
-          className="absolute inset-0 z-20 flex flex-col justify-between"
+          className="absolute inset-0 z-10"
+          style={{ background: "rgba(4, 8, 20, 0.88)" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: phase !== "playing" ? 1 : 0 }}
+          transition={{ duration: 1.4, ease: "easeInOut" }}
+        />
+
+        {/* ── ANIMATED GLOW ORBS — bloom in after freeze ── */}
+        {GLOWS.map((g, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full pointer-events-none"
+            style={{
+              top: g.top,
+              left: g.left,
+              width: g.w,
+              height: g.h,
+              background: `radial-gradient(ellipse, rgba(${g.rgb},${g.baseOpacity}) 0%, transparent 70%)`,
+              filter: "blur(50px)",
+              translateX: "-50%",
+              translateY: "-50%",
+            }}
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={
+              phase !== "playing"
+                ? {
+                    opacity: [0, g.baseOpacity * 4, g.baseOpacity * 2.5, g.baseOpacity * 3.5],
+                    scale:   [0.5, 1.15, 0.9, 1.05],
+                  }
+                : { opacity: 0, scale: 0.5 }
+            }
+            transition={{
+              duration: g.dur,
+              delay: g.delay,
+              repeat: Infinity,
+              repeatType: "reverse",
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+
+        {/* ── CENTERED CONTENT — rises in after reveal phase ── */}
+        <motion.div
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6"
           style={{ opacity: contentOpacity, y: contentY }}
         >
-          {/* ── TOP-LEFT: identity block ── */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="pt-28 pl-8 sm:pl-14 lg:pl-20 max-w-lg"
-          >
-            {/* Eyebrow */}
-            <motion.p
-              variants={itemVariants}
-              className="text-white/40 text-[9px] tracking-[0.55em] uppercase font-semibold mb-7 ml-[3px]"
-            >
-              Tiranë &nbsp;·&nbsp; Shqipëri &nbsp;·&nbsp; Est. 1965
-            </motion.p>
+          <AnimatePresence>
+            {phase === "revealed" && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.4 }}
+                className="flex flex-col items-center"
+              >
+                {/* Eyebrow */}
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.1, ease: [0.21, 0.47, 0.32, 0.98] }}
+                  className="text-white/40 text-[9px] tracking-[0.6em] uppercase font-semibold mb-8"
+                >
+                  Tiranë &nbsp;·&nbsp; Shqipëri &nbsp;·&nbsp; Est. 1965
+                </motion.p>
 
-            {/* School name — huge, black weight, all caps */}
-            <motion.div variants={itemVariants} className="flex items-start gap-5">
-              {/* Vertical accent bar */}
-              <div className="flex-shrink-0 w-[3px] self-stretch bg-gradient-to-b from-white via-white/60 to-transparent rounded-full mt-1" />
-
-              <div>
-                <p className="text-white/45 text-[10px] tracking-[0.38em] uppercase font-medium mb-3">
+                {/* Sub-label */}
+                <motion.p
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 0.22, ease: [0.21, 0.47, 0.32, 0.98] }}
+                  className="text-white/35 text-[11px] tracking-[0.38em] uppercase font-medium mb-5"
+                >
                   Gjimnaz · Drejtim Gjuhësor
-                </p>
-                <h1
-                  className="font-display font-black text-white uppercase leading-[0.87] tracking-[-0.02em]"
-                  style={{ fontSize: "clamp(3.8rem, 9.5vw, 8rem)", textShadow: "0 4px 40px rgba(0,0,0,0.6)" }}
+                </motion.p>
+
+                {/* School name — massive, centered, glowing */}
+                <motion.h1
+                  initial={{ opacity: 0, y: 32, scale: 0.95 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 1.0, delay: 0.35, ease: [0.21, 0.47, 0.32, 0.98] }}
+                  className="font-display font-black text-white uppercase leading-[0.85] tracking-[-0.02em]"
+                  style={{
+                    fontSize: "clamp(4.2rem, 11vw, 9.5rem)",
+                    textShadow: "0 0 60px rgba(99,140,255,0.35), 0 0 120px rgba(99,102,241,0.2), 0 4px 40px rgba(0,0,0,0.8)",
+                  }}
                 >
                   ASIM<br />VOKSHI
-                </h1>
-              </div>
-            </motion.div>
+                </motion.h1>
 
-            {/* Tagline */}
-            <motion.p
-              variants={itemVariants}
-              className="text-white/55 text-[13px] leading-relaxed mt-7 ml-8 max-w-xs"
-            >
-              Formojmë brezat nëpërmjet gjuhëve,<br />kulturës dhe ekselencës akademike.
-            </motion.p>
+                {/* Horizontal divider */}
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.9, delay: 0.75, ease: "easeOut" }}
+                  className="w-24 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent mt-9 mb-8"
+                />
 
-            {/* CTA — sharp, bordered, editorial */}
-            <motion.div variants={itemVariants} className="mt-9 ml-8">
-              <Link
-                href="/rreth-nesh"
-                className="group inline-flex items-center gap-4 px-7 py-3.5 border border-white/35 text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-[#060e1f] transition-all duration-300"
-              >
-                Zbulo Shkollën
-                <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" />
-              </Link>
-            </motion.div>
-          </motion.div>
+                {/* Tagline */}
+                <motion.p
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.88, ease: "easeOut" }}
+                  className="text-white/55 text-sm sm:text-base leading-relaxed max-w-sm mb-10"
+                >
+                  Formojmë brezat nëpërmjet gjuhëve,<br />kulturës dhe ekselencës akademike.
+                </motion.p>
 
-          {/* ── BOTTOM-LEFT: stat strip ── */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 0.8, ease: "easeOut" }}
-            className="pb-10 pl-8 sm:pl-14 lg:pl-20 flex items-end gap-8 sm:gap-12"
-          >
-            {[
-              { value: "1 200+", label: "Studentë" },
-              { value: "85", label: "Mësues" },
-              { value: "75+", label: "Vite Histori" },
-            ].map((s, i) => (
-              <div key={i} className="flex items-end gap-8 sm:gap-12">
-                {i > 0 && <div className="w-px h-8 bg-white/20 mb-0.5" />}
-                <div>
-                  <p className="text-white font-black text-xl sm:text-2xl leading-none tracking-tight">{s.value}</p>
-                  <p className="text-white/40 text-[9px] tracking-[0.3em] uppercase mt-1.5 font-medium">{s.label}</p>
-                </div>
-              </div>
-            ))}
-          </motion.div>
+                {/* CTA */}
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.7, delay: 1.05, ease: "easeOut" }}
+                  className="flex flex-col sm:flex-row items-center gap-4"
+                >
+                  <Link
+                    href="/kontakt"
+                    className="group inline-flex items-center gap-3 px-8 py-3.5 bg-white text-[#04080f] text-[11px] font-black tracking-[0.25em] uppercase hover:bg-white/90 transition-all duration-300"
+                    style={{ boxShadow: "0 0 40px rgba(255,255,255,0.15)" }}
+                  >
+                    Apliko Tani
+                    <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" />
+                  </Link>
+                  <Link
+                    href="/rreth-nesh"
+                    className="inline-flex items-center gap-3 px-8 py-3.5 border border-white/25 text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:border-white/60 hover:bg-white/8 transition-all duration-300"
+                  >
+                    Zbulo Shkollën
+                  </Link>
+                </motion.div>
+
+                {/* Stats — bottom */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.9, delay: 1.4, ease: "easeOut" }}
+                  className="flex items-center gap-10 sm:gap-16 mt-16"
+                >
+                  {[
+                    { value: "1 200+", label: "Studentë" },
+                    { value: "85", label: "Mësues" },
+                    { value: "75+", label: "Vite Histori" },
+                  ].map((s, i) => (
+                    <div key={i} className="flex items-center gap-10 sm:gap-16">
+                      {i > 0 && <div className="w-px h-6 bg-white/15" />}
+                      <div>
+                        <p className="text-white font-black text-lg sm:text-xl leading-none tracking-tight"
+                          style={{ textShadow: "0 0 20px rgba(99,140,255,0.4)" }}>
+                          {s.value}
+                        </p>
+                        <p className="text-white/35 text-[9px] tracking-[0.3em] uppercase mt-1.5 font-medium">{s.label}</p>
+                      </div>
+                    </div>
+                  ))}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </section>
 
