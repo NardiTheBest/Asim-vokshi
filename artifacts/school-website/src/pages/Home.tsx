@@ -64,9 +64,9 @@ export default function Home() {
   return (
     <PageTransition>
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative h-screen min-h-[700px] flex items-center overflow-hidden bg-[#060e1f]">
+      <section ref={heroRef} className="relative h-screen min-h-[700px] overflow-hidden bg-[#060e1f]">
 
-        {/* Video — plays once, freezes on last frame, shown from top */}
+        {/* Video — full bleed, center-anchored */}
         <div className="absolute inset-0 z-0">
           <video
             ref={videoRef}
@@ -80,64 +80,94 @@ export default function Home() {
           </video>
         </div>
 
-        {/* Tint: darkens top for text legibility, fades out toward bottom so video shines through */}
-        <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/60 via-black/20 to-black/5" />
+        {/* LEFT panel overlay — fades right so center video is fully clear */}
+        <div
+          className="absolute inset-y-0 left-0 z-10 w-[55%] sm:w-[48%] lg:w-[44%]"
+          style={{ background: "linear-gradient(to right, rgba(6,14,31,0.97) 0%, rgba(6,14,31,0.85) 45%, rgba(6,14,31,0.4) 75%, transparent 100%)" }}
+        />
+        {/* TOP edge — very subtle */}
+        <div className="absolute inset-x-0 top-0 h-28 z-10 bg-gradient-to-b from-[#060e1f]/60 to-transparent" />
+        {/* BOTTOM edge — for stats legibility */}
+        <div className="absolute inset-x-0 bottom-0 h-36 z-10 bg-gradient-to-t from-[#060e1f]/75 to-transparent" />
 
-        {/* Content — flush to top, just below navbar */}
+        {/* ── CONTENT ── absolutely fills section, flex col between top and bottom */}
         <motion.div
-          className="relative z-20 w-full pt-16 pb-16 px-5 sm:px-8 lg:px-12"
+          className="absolute inset-0 z-20 flex flex-col justify-between"
           style={{ opacity: contentOpacity, y: contentY }}
         >
+          {/* ── TOP-LEFT: identity block ── */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="max-w-4xl mx-auto text-center"
+            className="pt-28 pl-8 sm:pl-14 lg:pl-20 max-w-lg"
           >
-            {/* Location line */}
+            {/* Eyebrow */}
             <motion.p
               variants={itemVariants}
-              className="text-white/55 text-[11px] tracking-[0.28em] uppercase font-medium mb-5"
+              className="text-white/40 text-[9px] tracking-[0.55em] uppercase font-semibold mb-7 ml-[3px]"
             >
-              Tiranë · Shqipëri · Themeluar 1965
+              Tiranë &nbsp;·&nbsp; Shqipëri &nbsp;·&nbsp; Est. 1965
             </motion.p>
 
-            {/* Full school name — two-tier treatment */}
-            <motion.h1
-              variants={itemVariants}
-              className="text-white font-display font-bold leading-tight"
-              style={{ textShadow: "0 2px 20px rgba(0,0,0,0.7)" }}
-            >
-              <span className="block text-base sm:text-lg md:text-xl tracking-[0.18em] uppercase font-semibold text-white/80 mb-2">
-                Gjimnaz me Drejtim të Orientuar Gjuhësor
-              </span>
-              <span
-                className="block font-display font-bold text-white"
-                style={{ fontSize: "clamp(2.6rem, 7vw, 5.5rem)", letterSpacing: "-0.01em" }}
-              >
-                Asim Vokshi
-              </span>
-            </motion.h1>
+            {/* School name — huge, black weight, all caps */}
+            <motion.div variants={itemVariants} className="flex items-start gap-5">
+              {/* Vertical accent bar */}
+              <div className="flex-shrink-0 w-[3px] self-stretch bg-gradient-to-b from-white via-white/60 to-transparent rounded-full mt-1" />
+
+              <div>
+                <p className="text-white/45 text-[10px] tracking-[0.38em] uppercase font-medium mb-3">
+                  Gjimnaz · Drejtim Gjuhësor
+                </p>
+                <h1
+                  className="font-display font-black text-white uppercase leading-[0.87] tracking-[-0.02em]"
+                  style={{ fontSize: "clamp(3.8rem, 9.5vw, 8rem)", textShadow: "0 4px 40px rgba(0,0,0,0.6)" }}
+                >
+                  ASIM<br />VOKSHI
+                </h1>
+              </div>
+            </motion.div>
 
             {/* Tagline */}
             <motion.p
               variants={itemVariants}
-              className="text-white/65 text-sm md:text-base leading-relaxed mt-5 mb-8 max-w-xl mx-auto"
-              style={{ textShadow: "0 1px 8px rgba(0,0,0,0.5)" }}
+              className="text-white/55 text-[13px] leading-relaxed mt-7 ml-8 max-w-xs"
             >
-              Formojmë brezat nëpërmjet gjuhëve, kulturës dhe ekselencës akademike që nga viti 1965.
+              Formojmë brezat nëpërmjet gjuhëve,<br />kulturës dhe ekselencës akademike.
             </motion.p>
 
-            {/* Single CTA */}
-            <motion.div variants={itemVariants}>
+            {/* CTA — sharp, bordered, editorial */}
+            <motion.div variants={itemVariants} className="mt-9 ml-8">
               <Link
                 href="/rreth-nesh"
-                className="group inline-flex items-center gap-3 px-8 py-3.5 rounded-2xl font-semibold text-sm text-white bg-white/15 backdrop-blur-md border border-white/30 hover:bg-white/25 hover:border-white/50 hover:-translate-y-0.5 transition-all duration-300"
+                className="group inline-flex items-center gap-4 px-7 py-3.5 border border-white/35 text-white text-[11px] font-bold tracking-[0.25em] uppercase hover:bg-white hover:text-[#060e1f] transition-all duration-300"
               >
                 Zbulo Shkollën
-                <ArrowRight size={16} className="group-hover:translate-x-0.5 transition-transform duration-300" />
+                <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" />
               </Link>
             </motion.div>
+          </motion.div>
+
+          {/* ── BOTTOM-LEFT: stat strip ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.9, duration: 0.8, ease: "easeOut" }}
+            className="pb-10 pl-8 sm:pl-14 lg:pl-20 flex items-end gap-8 sm:gap-12"
+          >
+            {[
+              { value: "1 200+", label: "Studentë" },
+              { value: "85", label: "Mësues" },
+              { value: "75+", label: "Vite Histori" },
+            ].map((s, i) => (
+              <div key={i} className="flex items-end gap-8 sm:gap-12">
+                {i > 0 && <div className="w-px h-8 bg-white/20 mb-0.5" />}
+                <div>
+                  <p className="text-white font-black text-xl sm:text-2xl leading-none tracking-tight">{s.value}</p>
+                  <p className="text-white/40 text-[9px] tracking-[0.3em] uppercase mt-1.5 font-medium">{s.label}</p>
+                </div>
+              </div>
+            ))}
           </motion.div>
         </motion.div>
       </section>
