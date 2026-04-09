@@ -14,9 +14,11 @@ export function Footer() {
           
           <div className="flex flex-col gap-6">
             <Link href="/" className="flex items-center gap-4 group w-fit">
-              <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center font-display font-bold text-xl text-white group-hover:bg-accent/20 group-hover:border-accent/40 transition-all duration-300">
-                AV
-              </div>
+              <img
+                src="/logo.png"
+                alt="Asim Vokshi Logo"
+                className="w-14 h-14 object-contain opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 drop-shadow-[0_0_12px_rgba(255,255,255,0.2)]"
+              />
               <span className="font-display font-bold text-2xl leading-tight group-hover:text-accent transition-colors">
                 Gjimnazi<br />Asim Vokshi
               </span>

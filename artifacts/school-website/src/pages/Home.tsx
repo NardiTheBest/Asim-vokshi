@@ -63,11 +63,19 @@ const GLOWS = [
   { top: "82%", left: "68%", w: 260, h: 200, rgb: "139,92,246",  baseOpacity: 0.14, dur: 3.7, delay: 0.7 },
 ];
 
+function getInitialPhase(): HeroPhase {
+  if (typeof window === "undefined") return "playing";
+  const isMobile = window.innerWidth < 768;
+  const alreadyPlayed = sessionStorage.getItem("heroIntroPlayed") === "1";
+  return isMobile || alreadyPlayed ? "revealed" : "playing";
+}
+
 export default function Home() {
   const { data: newsData, isLoading: isNewsLoading } = useGetNews({ limit: 3 });
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [phase, setPhase] = useState<HeroPhase>("playing");
+  const [phase, setPhase] = useState<HeroPhase>(getInitialPhase);
+  const [isMobile] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
 
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
   const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
@@ -75,11 +83,12 @@ export default function Home() {
 
   useEffect(() => {
     const v = videoRef.current;
-    if (v) v.playbackRate = 4;
+    if (v && phase === "playing") v.playbackRate = 4;
   }, []);
 
   const handleVideoEnd = () => {
     if (videoRef.current) videoRef.current.pause();
+    sessionStorage.setItem("heroIntroPlayed", "1");
     setPhase("frozen");
     setTimeout(() => setPhase("revealed"), 900);
   };
@@ -89,31 +98,38 @@ export default function Home() {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative h-screen min-h-[700px] overflow-hidden bg-[#04080f]">
 
-        {/* Video — blazing fast, freezes on last frame */}
-        <div className="absolute inset-0 z-0">
-          <video
-            ref={videoRef}
-            autoPlay
-            muted
-            playsInline
-            onEnded={handleVideoEnd}
-            className="w-full h-full object-cover object-center"
-          >
-            <source src={`${import.meta.env.BASE_URL}hero-video.mp4`} type="video/mp4" />
-          </video>
-        </div>
+        {/* Video — desktop only, blazing fast, freezes on last frame */}
+        {!isMobile && (
+          <div className="absolute inset-0 z-0">
+            <video
+              ref={videoRef}
+              autoPlay
+              muted
+              playsInline
+              onEnded={handleVideoEnd}
+              className="w-full h-full object-cover object-center"
+            >
+              <source src={`${import.meta.env.BASE_URL}hero-video.mp4`} type="video/mp4" />
+            </video>
+          </div>
+        )}
 
-        {/* ── DARK TINTED ATMOSPHERE — fades in after video ends ── */}
+        {/* Mobile static background gradient */}
+        {isMobile && (
+          <div className="absolute inset-0 z-0" style={{ background: "radial-gradient(ellipse 120% 100% at 50% 0%, #0d1f4a 0%, #04080f 60%)" }} />
+        )}
+
+        {/* ── DARK TINTED ATMOSPHERE — fades in after video ends, always shown on mobile ── */}
         <motion.div
           className="absolute inset-0 z-10"
           style={{ background: "rgba(4, 8, 20, 0.88)" }}
-          initial={{ opacity: 0 }}
+          initial={{ opacity: isMobile ? 1 : 0 }}
           animate={{ opacity: phase !== "playing" ? 1 : 0 }}
           transition={{ duration: 1.4, ease: "easeInOut" }}
         />
 
-        {/* ── ANIMATED GLOW ORBS — bloom in after freeze ── */}
-        {GLOWS.map((g, i) => (
+        {/* ── ANIMATED GLOW ORBS — desktop only for performance ── */}
+        {!isMobile && GLOWS.map((g, i) => (
           <motion.div
             key={i}
             className="absolute rounded-full pointer-events-none"
@@ -146,6 +162,14 @@ export default function Home() {
           />
         ))}
 
+        {/* Mobile subtle glows — static, no animation */}
+        {isMobile && (
+          <>
+            <div className="absolute top-[-10%] left-[-10%] w-[60vw] h-[60vw] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse, rgba(59,130,246,0.18) 0%, transparent 70%)", filter: "blur(40px)" }} />
+            <div className="absolute bottom-[5%] right-[-5%] w-[50vw] h-[50vw] rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse, rgba(99,102,241,0.14) 0%, transparent 70%)", filter: "blur(35px)" }} />
+          </>
+        )}
+
         {/* ── CENTERED CONTENT — rises in after reveal phase ── */}
         <motion.div
           className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6"
@@ -159,6 +183,22 @@ export default function Home() {
                 transition={{ duration: 0.4 }}
                 className="flex flex-col items-center"
               >
+                {/* School logo badge */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.7 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.9, delay: 0.0, ease: [0.21, 0.47, 0.32, 0.98] }}
+                  className="mb-6"
+                >
+                  <div className="relative">
+                    <img
+                      src={`${import.meta.env.BASE_URL}logo.png`}
+                      alt="Asim Vokshi Logo"
+                      className="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_0_24px_rgba(99,140,255,0.5)]"
+                    />
+                  </div>
+                </motion.div>
+
                 {/* Eyebrow */}
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
@@ -265,11 +305,14 @@ export default function Home() {
       </section>
 
       {/* ── STATS STRIP ── */}
-      <section className="relative bg-blue-50 z-10">
+      <section className="relative bg-gradient-to-b from-[#060e1f] to-blue-50 z-10">
         <AnimateOnView direction="up">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 -translate-y-10">
-            <div className="bg-white backdrop-blur-2xl border border-blue-100 rounded-3xl shadow-[0_32px_80px_rgba(37,99,235,0.1)] overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-blue-100">
+            <div
+              className="backdrop-blur-2xl border border-white/20 rounded-3xl overflow-hidden shadow-[0_32px_80px_rgba(37,99,235,0.18)]"
+              style={{ background: "rgba(255,255,255,0.82)" }}
+            >
+              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-blue-100/60">
                 <StatCard target={1200} suffix="+" label="Studentë Ekselentë" icon={Users} />
                 <StatCard target={85} label="Mësues të Kualifikuar" icon={BookOpen} />
                 <StatCard target={75} suffix="+" label="Vite Histori & Traditë" icon={Award} />
@@ -305,19 +348,25 @@ export default function Home() {
             <div className="lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-5 relative">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-blue-100/30 rounded-full blur-[100px] -z-10 pointer-events-none" />
               {[
-                { icon: Award, color: "text-primary", bg: "bg-primary/8 group-hover:bg-primary", title: "Ekselencë Akademike", desc: "Kurrikulë rigoroze që përgatit nxënësit për universitetet më të mira brenda dhe jashtë vendit.", delay: 0.1, offset: true },
-                { icon: Globe, color: "text-blue-600", bg: "bg-blue-100 group-hover:bg-blue-600", title: "Program Ndërkombëtar", desc: "Shkëmbime kulturore dhe projekte me shkolla partnere evropiane.", delay: 0.2, offset: false },
-                { icon: Laptop, color: "text-sky-600", bg: "bg-sky-100 group-hover:bg-sky-600", title: "Laboratorë Modernë", desc: "Infrastrukturë e avancuar për shkencat e natyrës dhe teknologjinë.", delay: 0.3, offset: true },
-                { icon: Trophy, color: "text-primary", bg: "bg-primary/8 group-hover:bg-primary", title: "Sport & Arte", desc: "Zhvillim i gjithanshëm përmes klubeve sportive dhe artistike.", delay: 0.4, offset: false },
+                { icon: Award, color: "text-primary", bg: "bg-primary/8 group-hover:bg-primary", glow: "rgba(37,99,235,0.12)", title: "Ekselencë Akademike", desc: "Kurrikulë rigoroze që përgatit nxënësit për universitetet më të mira brenda dhe jashtë vendit.", delay: 0.1, offset: true },
+                { icon: Globe, color: "text-blue-600", bg: "bg-blue-100 group-hover:bg-blue-600", glow: "rgba(37,99,235,0.1)", title: "Program Ndërkombëtar", desc: "Shkëmbime kulturore dhe projekte me shkolla partnere evropiane.", delay: 0.2, offset: false },
+                { icon: Laptop, color: "text-sky-600", bg: "bg-sky-100 group-hover:bg-sky-600", glow: "rgba(14,165,233,0.1)", title: "Laboratorë Modernë", desc: "Infrastrukturë e avancuar për shkencat e natyrës dhe teknologjinë.", delay: 0.3, offset: true },
+                { icon: Trophy, color: "text-primary", bg: "bg-primary/8 group-hover:bg-primary", glow: "rgba(37,99,235,0.12)", title: "Sport & Arte", desc: "Zhvillim i gjithanshëm përmes klubeve sportive dhe artistike.", delay: 0.4, offset: false },
               ].map((item, i) => (
                 <AnimateOnView key={i} delay={item.delay} direction="up" className={item.offset ? "sm:mt-10" : ""}>
-                  <div className="bg-white p-7 rounded-3xl shadow-sm border border-blue-100 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-100 transition-all duration-400 group cursor-default">
-                    <div className={`w-12 h-12 rounded-2xl ${item.bg} flex items-center justify-center ${item.color} mb-5 group-hover:text-white transition-all duration-400 group-hover:scale-110 group-hover:rotate-3`}>
+                  <motion.div
+                    className="relative p-7 rounded-3xl border border-blue-100/80 cursor-default overflow-hidden group"
+                    style={{ background: "rgba(255,255,255,0.75)", backdropFilter: "blur(16px)" }}
+                    whileHover={{ y: -6, boxShadow: `0 24px 60px ${item.glow}, 0 8px 24px rgba(0,0,0,0.06)` }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-400" style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 100%)" }} />
+                    <div className={`w-12 h-12 rounded-2xl ${item.bg} flex items-center justify-center ${item.color} mb-5 group-hover:text-white transition-all duration-400 group-hover:scale-110 group-hover:rotate-3 relative z-10`}>
                       <item.icon size={22} />
                     </div>
-                    <h3 className="text-base font-display font-bold text-foreground mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
-                  </div>
+                    <h3 className="text-base font-display font-bold text-foreground mb-2 group-hover:text-primary transition-colors relative z-10">{item.title}</h3>
+                    <p className="text-muted-foreground text-sm leading-relaxed relative z-10">{item.desc}</p>
+                  </motion.div>
                 </AnimateOnView>
               ))}
             </div>
@@ -326,9 +375,12 @@ export default function Home() {
       </section>
 
       {/* ── QUICK LINKS / INTRO SECTIONS ── */}
-      <section className="py-16 bg-blue-50 border-y border-blue-100">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <AnimateOnView className="text-center mb-10">
+      <section className="py-20 relative overflow-hidden border-y border-blue-100">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-indigo-50" />
+        <div className="absolute top-0 right-0 w-96 h-96 rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse, rgba(99,102,241,0.08) 0%, transparent 70%)", filter: "blur(60px)" }} />
+        <div className="absolute bottom-0 left-0 w-80 h-80 rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse, rgba(37,99,235,0.07) 0%, transparent 70%)", filter: "blur(50px)" }} />
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+          <AnimateOnView className="text-center mb-12">
             <h2 className="text-3xl font-display font-bold text-foreground mb-2">Eksploroni Shkollën Tonë</h2>
             <p className="text-muted-foreground text-sm">Gjithçka që keni nevojë të dini, në një vend.</p>
           </AnimateOnView>
@@ -340,12 +392,30 @@ export default function Home() {
               { href: "/kalendari", label: "Kalendari", icon: Award, desc: "Ngjarjet e vitit shkollor" },
             ].map((item, i) => (
               <AnimateOnView key={i} delay={i * 0.08} direction="up">
-                <Link href={item.href} className="group block bg-white rounded-2xl border border-blue-100 p-5 hover:shadow-md hover:-translate-y-1 hover:border-primary/20 transition-all duration-300 text-center">
-                  <div className="w-10 h-10 rounded-xl bg-primary/8 flex items-center justify-center text-primary mx-auto mb-3 group-hover:bg-primary group-hover:text-white transition-all duration-300">
-                    <item.icon size={18} />
-                  </div>
-                  <h3 className="font-bold text-sm text-foreground mb-1 group-hover:text-primary transition-colors">{item.label}</h3>
-                  <p className="text-xs text-muted-foreground">{item.desc}</p>
+                <Link href={item.href}>
+                  <motion.div
+                    className="group relative rounded-2xl border border-white/70 p-5 text-center overflow-hidden cursor-pointer"
+                    style={{ background: "rgba(255,255,255,0.7)", backdropFilter: "blur(20px)" }}
+                    whileHover={{ y: -5, boxShadow: "0 20px 50px rgba(37,99,235,0.12)", borderColor: "rgba(37,99,235,0.25)" }}
+                    transition={{ duration: 0.25 }}
+                  >
+                    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "linear-gradient(135deg, rgba(37,99,235,0.04) 0%, transparent 70%)" }} />
+                    <motion.div
+                      className="w-10 h-10 rounded-xl bg-primary/8 flex items-center justify-center text-primary mx-auto mb-3"
+                      whileHover={{ scale: 1.15, rotate: 5 }}
+                      style={{ background: "rgba(37,99,235,0.08)" }}
+                    >
+                      <motion.div
+                        animate={{ rotate: 0 }}
+                        whileHover={{ rotate: 360 }}
+                        transition={{ duration: 0.5 }}
+                      >
+                        <item.icon size={18} />
+                      </motion.div>
+                    </motion.div>
+                    <h3 className="font-bold text-sm text-foreground mb-1 group-hover:text-primary transition-colors relative z-10">{item.label}</h3>
+                    <p className="text-xs text-muted-foreground relative z-10">{item.desc}</p>
+                  </motion.div>
                 </Link>
               </AnimateOnView>
             ))}

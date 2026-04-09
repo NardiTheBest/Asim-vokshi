@@ -49,17 +49,12 @@ export function Navbar() {
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
               <motion.div
-                className="w-10 h-10 rounded-xl flex items-center justify-center font-display font-bold text-base overflow-hidden relative"
-                animate={{
-                  backgroundColor: "hsl(216,61%,26%)",
-                }}
+                className="w-10 h-10 flex items-center justify-center overflow-hidden relative flex-shrink-0"
               >
-                <span className="relative z-10 font-display font-bold text-sm tracking-wide text-white">
-                  AV
-                </span>
-                <motion.div
-                  className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: "linear-gradient(135deg, rgba(255,255,255,0.2), transparent)" }}
+                <img
+                  src={`${import.meta.env.BASE_URL}logo.png`}
+                  alt="Asim Vokshi"
+                  className="w-10 h-10 object-contain transition-transform duration-300 group-hover:scale-110"
                 />
               </motion.div>
 
