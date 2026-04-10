@@ -24,7 +24,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-white/60 text-sm leading-relaxed">
-              Përgatisim liderët e së nesërmes përmes një edukimi të jashtëzakonshëm, vlerave të forta dhe inovacioneve të vazhdueshme që prej vitit 1947.
+              Përgatisim liderët e së nesërmes përmes një edukimi të jashtëzakonshëm, vlerave të forta dhe inovacioneve të vazhdueshme që prej vitit 1965.
             </p>
             <div className="flex gap-3">
               <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent hover:text-[#0a192f] transition-all duration-300 group">
@@ -33,9 +33,7 @@ export function Footer() {
               <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent hover:text-[#0a192f] transition-all duration-300 group">
                 <Instagram size={18} className="group-hover:scale-110 transition-transform" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-accent hover:border-accent hover:text-[#0a192f] transition-all duration-300 group">
-                <Twitter size={18} className="group-hover:scale-110 transition-transform" />
-              </a>
+             
             </div>
           </div>
 
@@ -84,19 +82,19 @@ export function Footer() {
                 <div className="bg-white/5 p-2 rounded-lg text-accent mt-0.5">
                   <MapPin size={18} />
                 </div>
-                <span className="text-sm leading-relaxed">Rruga e Kavajës, Nr. 120<br />Tiranë, Shqipëri</span>
+                <span className="text-sm leading-relaxed">8R9H+H54, Rruga e Elbasanit,<br />Tiranë, Shqipëri</span>
               </li>
               <li className="flex items-center gap-4 text-white/60 hover:text-white transition-colors">
                 <div className="bg-white/5 p-2 rounded-lg text-accent">
                   <Phone size={18} />
                 </div>
-                <span className="text-sm">+355 4 222 3456</span>
+                <span className="text-sm">+355 xx xxx xxxx</span>
               </li>
               <li className="flex items-center gap-4 text-white/60 hover:text-white transition-colors">
                 <div className="bg-white/5 p-2 rounded-lg text-accent">
                   <Mail size={18} />
                 </div>
-                <span className="text-sm">info@gjimnaziasimvokshi.edu.al</span>
+                <span className="text-sm">gjimnaziasimvokshi@yahoo.com</span>
               </li>
             </ul>
           </div>
@@ -104,10 +102,10 @@ export function Footer() {
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/40">
-          <p>&copy; {currentYear} Gjimnazi Asim Vokshi. Të gjitha të drejtat e rezervuara.</p>
+          <p></p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-accent transition-colors">Politika e Privatësisë</a>
-            <a href="#" className="hover:text-accent transition-colors">Kushtet e Përdorimit</a>
+           !!! PROTOTIP, WEBSITE-I ENDE ESHTE NEN KONSTRUKSION !!!
+    
           </div>
         </div>
       </div>

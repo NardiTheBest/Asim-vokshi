@@ -231,7 +231,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <AnimateOnView className="text-center mb-14 max-w-2xl mx-auto">
             <span className="text-primary font-bold tracking-widest uppercase text-xs mb-4 block">Personalitete të Njohur</span>
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">Alumne të Shquara</h2>
+            <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">Ish-nxenesit me të shquar</h2>
             <p className="text-muted-foreground leading-relaxed">Personalitete të njohura që kanë dalë nga Shkolla e Mesme me Orientim Gjuhësor "Asim Vokshi".</p>
           </AnimateOnView>
 

@@ -5,36 +5,36 @@ import { PageTransition } from "@/components/ui/PageTransition";
 import { AnimateOnView } from "@/components/ui/AnimateOnView";
 
 const CLUBS = [
-  { icon: Mic2, color: "bg-blue-600", title: "Klubi i Debatit", members: 28, freq: "Çdo të martë", desc: "Nxënësit mësohen të argumentojnë, të flasin publikisht dhe të mendojnë kritikisht mbi çështje shoqërore dhe politike." },
-  { icon: FlaskConical, color: "bg-emerald-600", title: "Klubi i Shkencave", members: 34, freq: "Çdo të mërkurë", desc: "Eksperimente, pjesëmarrje në olimpiada shkencore kombëtare dhe ndërtim i projekteve inovative STEM." },
-  { icon: BookOpen, color: "bg-primary", title: "Klubi i Letërsisë", members: 22, freq: "Çdo të premte", desc: "Diskutime letrare, analiza e veprave, krijim poetik dhe organizim i mbrëmjeve letrare." },
-  { icon: Calculator, color: "bg-indigo-600", title: "Klubi i Matematikës", members: 31, freq: "Çdo të hënë", desc: "Zgjidhje problemash, përgatitje për olimpiadën e matematikës dhe trajnim për gara ndërkombëtare." },
-  { icon: Camera, color: "bg-sky-500", title: "Klubi i Mediave", members: 18, freq: "Çdo të enjte", desc: "Gazetari shkollore, produksion video, podcast dhe menaxhim i rrjeteve sociale të shkollës." },
-  { icon: Leaf, color: "bg-teal-600", title: "Klubi Mjedisor", members: 24, freq: "Çdo dy javë", desc: "Ndërgjegjësim mjedisor, projekte riciklimi, kopshtaria e shkollës dhe aktivitete pastrimi." },
-  { icon: Music, color: "bg-blue-400", title: "Klubi i Muzikës", members: 20, freq: "Çdo të martë", desc: "Ansambli shkollor, mësim instrumentesh, dhe përgatitje për spektakle dhe festivale muzikore." },
-  { icon: Globe, color: "bg-cyan-600", title: "Klubi i Gjuhëve", members: 26, freq: "Çdo të hënë", desc: "Konversacion i lirë në gjuhë të huaja, filma, muzikë dhe shkëmbim kulturor me studentë europianë." },
+  { icon: Mic2, color: "bg-blue-600", title: "Klubi i Debatit", members: 1, freq: "Çdo të martë", desc: "Nxënësit mësohen të argumentojnë, të flasin publikisht dhe të mendojnë kritikisht mbi çështje shoqërore dhe politike." },
+  { icon: FlaskConical, color: "bg-emerald-600", title: "Klubi i Shkencave", members: 1, freq: "Çdo të mërkurë", desc: "Eksperimente, pjesëmarrje në olimpiada shkencore kombëtare dhe ndërtim i projekteve inovative STEM." },
+  { icon: BookOpen, color: "bg-primary", title: "Klubi i Letërsisë", members: 1, freq: "Çdo të premte", desc: "Diskutime letrare, analiza e veprave, krijim poetik dhe organizim i mbrëmjeve letrare." },
+  { icon: Calculator, color: "bg-indigo-600", title: "Klubi i Matematikës", members: 1, freq: "Çdo të hënë", desc: "Zgjidhje problemash, përgatitje për olimpiadën e matematikës dhe trajnim për gara ndërkombëtare." },
+  { icon: Camera, color: "bg-sky-500", title: "Klubi i Mediave", members: 1, freq: "Çdo të enjte", desc: "Gazetari shkollore, produksion video, podcast dhe menaxhim i rrjeteve sociale të shkollës." },
+  { icon: Leaf, color: "bg-teal-600", title: "Klubi Mjedisor", members: 1, freq: "Çdo dy javë", desc: "Ndërgjegjësim mjedisor, projekte riciklimi, kopshtaria e shkollës dhe aktivitete pastrimi." },
+  { icon: Music, color: "bg-blue-400", title: "Klubi i Muzikës", members: 1, freq: "Çdo të martë", desc: "Ansambli shkollor, mësim instrumentesh, dhe përgatitje për spektakle dhe festivale muzikore." },
+  { icon: Globe, color: "bg-cyan-600", title: "Klubi i Gjuhëve", members: 1, freq: "Çdo të hënë", desc: "Konversacion i lirë në gjuhë të huaja, filma, muzikë dhe shkëmbim kulturor me studentë europianë." },
 ];
 
 const SPORTS = [
-  { name: "Basketboll", achievements: "Kampionë Kombëtarë 2023", members: 45, desc: "Ekipi i basketbollit ka fituar titullin kombëtar junior tre herë. Stërvitje intensive 4 ditë në javë." },
-  { name: "Futboll", achievements: "2-të në Ligën Shkollore 2024", members: 38, desc: "Ekipi i futbollit garon në ligën shkollore kombëtare me rezultate vit pas viti." },
-  { name: "Volejboll", achievements: "Finalistë Rajonalë 2024", members: 30, desc: "Ekipe të veçanta për djem dhe vajza, me trajnerë profesionistë dhe turneu të brendshëm." },
-  { name: "Atletikë", achievements: "12 Medalje Kombëtare", members: 52, desc: "Programi i atletikës ka prodhuar kampionë kombëtarë në sprint, hedhje dhe kërcim." },
-  { name: "Shah", achievements: "1-të në Turneu Kombëtar 2023", members: 20, desc: "Klubi i shahut me historik të shkëlqyer, me dy kampionë kombëtarë individëtarë." },
+  { name: "Basketboll", achievements: "Kampionë Kombëtarë 2026", members: 1, desc: "Ekipi i basketbollit ka fituar titullin kombëtar junior tre herë. Stërvitje intensive 4 ditë në javë." },
+  { name: "Futboll", achievements: "Vendi i 2-të në Ligën Shkollore 2026", members: 1, desc: "Ekipi i futbollit garon në ligën shkollore kombëtare me rezultate vit pas viti." },
+  { name: "Volejboll", achievements: "Finalistë Rajonalë 2026", members: 1, desc: "Ekipe të veçanta për djem dhe vajza, me trajnerë profesionistë dhe turneu të brendshëm." },
+  { name: "Atletikë", achievements: "12 Medalje Kombëtare", members: 1, desc: "Programi i atletikës ka prodhuar kampionë kombëtarë në sprint, hedhje dhe kërcim." },
+  { name: "Shah", achievements: "1-të në Turneu Kombëtar 2026", members: 1, desc: "Klubi i shahut me historik të shkëlqyer" },
 ];
 
 const PROJECTS = [
-  { title: "Panairi Vjetor i Shkencave", date: "Çdo Prill", tag: "STEM", tagColor: "bg-emerald-100 text-emerald-700", desc: "Nxënësit paraqesin projektet e tyre shkencore para jurisë, prindërve dhe komunitetit. Projektet fituese paraqiten në panairet rajonale dhe kombëtare.", icon: FlaskConical, accentColor: "rgba(16,185,129,0.10)" },
+  { title: "Panairi Vjetor i Shkencave", date: "Çdo Vit, ne muajin Shkurt", tag: "STEM", tagColor: "bg-emerald-100 text-emerald-700", desc: "Nxënësit paraqesin projektet e tyre shkencore para jurisë, prindërve dhe komunitetit. Projektet fituese paraqiten në panairet rajonale dhe kombëtare.", icon: FlaskConical, accentColor: "rgba(16,185,129,0.10)" },
   { title: "Muaji i Arteve", date: "Çdo Nëntor", tag: "Kulturë", tagColor: "bg-blue-100 text-blue-700", desc: "Ekspozita pikture, koncerte muzikore, shfaqje teatrale dhe performanca të nxënësve. Ngjarje e madhe që bashkon të gjithë komunitetin shkollor.", icon: Feather, accentColor: "rgba(37,99,235,0.10)" },
   { title: "Projekti i Komunitetit", date: "Çdo Qershor", tag: "Shoqëri", tagColor: "bg-sky-100 text-sky-700", desc: "Nxënësit e klasave të 12-ta zhvillojnë projekte sociale për komunitetin e Tiranës: nga ndihma për shtëpitë e fëmijëve deri tek axhendës mjedisore.", icon: Heart, accentColor: "rgba(14,165,233,0.10)" },
-  { title: "Shkëmbimi Ndërkombëtar", date: "Çdo Tetor", tag: "Ndërkombëtar", tagColor: "bg-indigo-100 text-indigo-700", desc: "Partneritete aktive me shkolla nga Italia, Franca, Gjermani dhe Turqia. Nxënësit zhvillojnë miqësi ndërkombëtare dhe ngushtojnë aftësinë gjuhësore.", icon: Globe, accentColor: "rgba(99,102,241,0.10)" },
+ // { title: "Shkëmbimi Ndërkombëtar", date: "Çdo Tetor", tag: "Ndërkombëtar", tagColor: "bg-indigo-100 text-indigo-700", desc: "Partneritete aktive me shkolla nga Italia, Franca, Gjermani dhe Turqia. Nxënësit zhvillojnë miqësi ndërkombëtare dhe ngushtojnë aftësinë gjuhësore.", icon: Globe, accentColor: "rgba(99,102,241,0.10)" },
 ];
 
 const ACHIEVEMENTS = [
-  { num: "12", label: "Olimpiada Kombëtare të Fituara", year: "2024" },
-  { num: "3×", label: "Kampionë Basketbolli", year: "2020–2023" },
-  { num: "200+", label: "Studentë në Klube Aktive", year: "2024" },
-  { num: "8", label: "Projekte Ndërkombëtare", year: "2023–2024" },
+  { num: "x", label: "Olimpiada Kombëtare të Fituara", year: "2026" },
+  { num: "x×", label: "Kampionë Basketbolli", year: "2020–2026" },
+  { num: "x", label: "Studentë në Klube Aktive", year: "2026" },
+  { num: "x", label: "Projekte Ndërkombëtare", year: "2020–2026" },
 ];
 
 export default function StudentLife() {
@@ -125,7 +125,7 @@ export default function StudentLife() {
           <AnimateOnView className="text-center mb-14 max-w-2xl mx-auto">
             <span className="text-primary text-xs font-bold uppercase tracking-widest mb-3 block">Sport & Konkurrencë</span>
             <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">Sportet Tona</h2>
-            <p className="text-muted-foreground leading-relaxed">Tradita sportive e Asim Vokshit është e pasur me trofee, kampionë dhe frymë ekipore.</p>
+            <p className="text-muted-foreground leading-relaxed">Tradita sportive e Asim Vokshit është e pasur me trofe, kampionë dhe frymë ekipore.</p>
           </AnimateOnView>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

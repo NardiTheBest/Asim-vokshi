@@ -263,7 +263,7 @@ export default function Home() {
                     className="group inline-flex items-center gap-3 px-8 py-3.5 bg-white text-[#04080f] text-[11px] font-black tracking-[0.25em] uppercase hover:bg-white/90 transition-all duration-300"
                     style={{ boxShadow: "0 0 40px rgba(255,255,255,0.15)" }}
                   >
-                    Apliko Tani
+                    Kontakto
                     <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform duration-300" />
                   </Link>
                   <Link
@@ -282,9 +282,9 @@ export default function Home() {
                   className="flex items-center gap-10 sm:gap-16 mt-16"
                 >
                   {[
-                    { value: "1 200+", label: "Studentë" },
-                    { value: "85", label: "Mësues" },
-                    { value: "75+", label: "Vite Histori" },
+                    { value: "1 000+", label: "Nxënës" },
+                    { value: "29", label: "Mësues" },
+                    { value: "61", label: "Vite Histori" },
                   ].map((s, i) => (
                     <div key={i} className="flex items-center gap-10 sm:gap-16">
                       {i > 0 && <div className="w-px h-6 bg-white/15" />}
@@ -304,23 +304,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* ── STATS STRIP ── */}
-      <section className="relative bg-gradient-to-b from-[#060e1f] to-blue-50 z-10">
-        <AnimateOnView direction="up">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 -translate-y-10">
-            <div
-              className="backdrop-blur-2xl border border-white/20 rounded-3xl overflow-hidden shadow-[0_32px_80px_rgba(37,99,235,0.18)]"
-              style={{ background: "rgba(255,255,255,0.82)" }}
-            >
-              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-blue-100/60">
-                <StatCard target={1200} suffix="+" label="Studentë Ekselentë" icon={Users} />
-                <StatCard target={85} label="Mësues të Kualifikuar" icon={BookOpen} />
-                <StatCard target={75} suffix="+" label="Vite Histori & Traditë" icon={Award} />
-              </div>
-            </div>
-          </div>
-        </AnimateOnView>
-      </section>
+    
 
       {/* ── WHY ASIM VOKSHI ── */}
       <section className="pt-6 pb-28 bg-white overflow-hidden">
@@ -334,7 +318,7 @@ export default function Home() {
                 <span className="text-primary italic">inovacioni</span>
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed mb-8 max-w-md">
-                Për më shumë se shtatë dekada, Gjimnazi "Asim Vokshi" ka qenë sinonim i përsosmërisë akademike. Ne kombinojmë traditën me metodat më moderne të mësimdhënies.
+                Për më shumë se gjashtë dekada, Gjimnazi "Asim Vokshi" ka qenë sinonim i përsosmërisë akademike. Ne kombinojmë traditën me metodat më moderne të mësimdhënies.
               </p>
               <Link
                 href="/rreth-nesh"
@@ -348,8 +332,8 @@ export default function Home() {
             <div className="lg:w-7/12 grid grid-cols-1 sm:grid-cols-2 gap-5 relative">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-blue-100/30 rounded-full blur-[100px] -z-10 pointer-events-none" />
               {[
-                { icon: Award, color: "text-primary", bg: "bg-primary/8 group-hover:bg-primary", glow: "rgba(37,99,235,0.12)", title: "Ekselencë Akademike", desc: "Kurrikulë rigoroze që përgatit nxënësit për universitetet më të mira brenda dhe jashtë vendit.", delay: 0.1, offset: true },
-                { icon: Globe, color: "text-blue-600", bg: "bg-blue-100 group-hover:bg-blue-600", glow: "rgba(37,99,235,0.1)", title: "Program Ndërkombëtar", desc: "Shkëmbime kulturore dhe projekte me shkolla partnere evropiane.", delay: 0.2, offset: false },
+                { icon: Award, color: "text-primary", bg: "bg-primary/8 group-hover:bg-primary", glow: "rgba(37,99,235,0.12)", title: "Ekselencë Akademike", desc: "Kurrikulë që përgatit nxënësit për universitetet më të mira brenda dhe jashtë vendit.", delay: 0.1, offset: true },
+                { icon: Globe, color: "text-blue-600", bg: "bg-blue-100 group-hover:bg-blue-600", glow: "rgba(37,99,235,0.1)", title: "Programe Ndërkombëtare", desc: "Shkëmbime kulturore dhe projekte me shkolla partnere evropiane.", delay: 0.2, offset: false },
                 { icon: Laptop, color: "text-sky-600", bg: "bg-sky-100 group-hover:bg-sky-600", glow: "rgba(14,165,233,0.1)", title: "Laboratorë Modernë", desc: "Infrastrukturë e avancuar për shkencat e natyrës dhe teknologjinë.", delay: 0.3, offset: true },
                 { icon: Trophy, color: "text-primary", bg: "bg-primary/8 group-hover:bg-primary", glow: "rgba(37,99,235,0.12)", title: "Sport & Arte", desc: "Zhvillim i gjithanshëm përmes klubeve sportive dhe artistike.", delay: 0.4, offset: false },
               ].map((item, i) => (
@@ -386,7 +370,7 @@ export default function Home() {
           </AnimateOnView>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { href: "/stafi", label: "Stafi Akademik", icon: Users, desc: "85 mësues të kualifikuar" },
+              { href: "/stafi", label: "Stafi Akademik", icon: Users, desc: "46 antarë staf të kualifikuar" },
               { href: "/departamentet", label: "Departamentet", icon: BookOpen, desc: "6 departamente, 40+ lëndë" },
               { href: "/jeta-studentore", label: "Jeta Studentore", icon: Trophy, desc: "Klube, sport, projekte" },
               { href: "/kalendari", label: "Kalendari", icon: Award, desc: "Ngjarjet e vitit shkollor" },
@@ -484,7 +468,7 @@ export default function Home() {
               E ardhmja fillon këtu.
             </h2>
             <p className="text-lg md:text-xl text-slate-600 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
-              Bëhuni pjesë e një komuniteti që ndez shkëndijën e dijes çdo ditë. Apliko për vitin akademik 2024–2025.
+              Bëhuni pjesë e një komuniteti që ndez shkëndijën e dijes çdo ditë. Informohu dhe kontakto
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
@@ -493,7 +477,7 @@ export default function Home() {
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-[hsl(216,61%,26%)] to-[hsl(216,61%,40%)]" />
                 <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-300" />
-                <span className="relative z-10 text-white font-bold">Apliko Tani</span>
+                <span className="relative z-10 text-white font-bold">Kontakt</span>
                 <ArrowRight size={16} className="relative z-10 text-white group-hover:translate-x-0.5 transition-transform" />
               </Link>
               <Link
